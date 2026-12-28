@@ -1,0 +1,411 @@
+/* The sheet: an editable one-pager that prints to a single Letter page.
+   Everything is scoped under .sheet; the page chrome around it uses Tailwind. */
+.sheet {
+  --paper: #f4f1ea;
+  --paper-2: #ece7dc;
+  --card: #fbfaf6;
+  --ink: #14161c;
+  --ink-2: #2a2d36;
+  --muted: #6b665e;
+  --line: #ddd6c8;
+  --auto: #2b4cf2;
+  --auto-soft: #e3e8fe;
+  --ai: #b4471c;
+  --ai-soft: #fde6dc;
+  --manual: #17794f;
+  --manual-soft: #ddf3ea;
+  display: grid;
+  gap: 20px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.sheet h1,
+.sheet h2 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  margin: 0;
+}
+.sheet .label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sheet .head {
+  display: grid;
+  gap: 8px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 14px;
+}
+.sheet .head h1 {
+  font-size: 34px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.sheet .head .sub {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.sheet .q {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 18px;
+  align-items: start;
+}
+.sheet .q-say {
+  display: grid;
+  gap: 8px;
+}
+.sheet .q-say h2 {
+  font-size: 22px;
+  line-height: 1.1;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.sheet .n {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  display: inline-grid;
+  place-items: center;
+  transform: translateY(-2px);
+}
+.sheet .q-say > p {
+  color: var(--ink-2);
+}
+
+.sheet .items {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.sheet .items li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+}
+.sheet .pin {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  display: inline-grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+/* A number that still has to be dragged somewhere. */
+.sheet .pin.todo {
+  background: var(--card);
+  color: var(--ink);
+  outline: 1.5px dashed var(--ink);
+  outline-offset: -1.5px;
+}
+.sheet .rule {
+  margin-top: 4px;
+  font-size: 13px;
+  background: var(--card);
+  border-left: 3px solid var(--ink);
+  padding: 7px 10px;
+}
+
+.sheet .fig {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 10px;
+}
+.sheet .fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+.sheet .fig svg .dot {
+  cursor: grab;
+}
+.sheet .fig.over {
+  border-color: var(--ink);
+}
+
+.sheet .tiers {
+  display: grid;
+  gap: 6px;
+  margin-top: 2px;
+}
+.sheet .tier {
+  --c: var(--ink);
+  --soft: var(--paper-2);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 2px 10px;
+  background: var(--soft);
+  border-left: 4px solid var(--c);
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.sheet .tier .who {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+}
+.sheet .tier .cost {
+  color: var(--ink-2);
+}
+.sheet .tier .eg {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--muted);
+}
+.sheet .ai {
+  --c: var(--ai);
+  --soft: var(--ai-soft);
+}
+.sheet .auto {
+  --c: var(--auto);
+  --soft: var(--auto-soft);
+}
+.sheet .manual {
+  --c: var(--manual);
+  --soft: var(--manual-soft);
+}
+
+.sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.sheet th {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.sheet td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: baseline;
+}
+.sheet tr:last-child td {
+  border-bottom: 0;
+}
+.sheet .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sheet .tag i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  display: inline-block;
+}
+.sheet .result h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.sheet .wait {
+  color: var(--muted);
+}
+
+.sheet .foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  justify-content: space-between;
+  border-top: 2px solid var(--ink);
+  padding-top: 10px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.sheet .foot strong {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--ink);
+}
+.sheet .credit {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* Text you can click and type over. */
+.sheet [contenteditable] {
+  outline: none;
+  border-radius: 3px;
+  cursor: text;
+}
+.sheet [contenteditable]:hover {
+  background: rgba(43, 76, 242, 0.07);
+}
+.sheet [contenteditable]:focus {
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--auto);
+}
+.sheet [contenteditable]:empty::before {
+  content: attr(data-ph);
+  color: var(--muted);
+}
+
+/* The number that follows the pointer while dragging. */
+.sorter-ghost {
+  position: fixed;
+  z-index: 50;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: #14161c;
+  color: #f4f1ea;
+  font: 700 12px 'Space Grotesk', system-ui, sans-serif;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(20, 22, 28, 0.3);
+}
+
+@media (max-width: 720px) {
+  .sheet .q {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet .head h1 {
+    font-size: 28px;
+  }
+}
+
+/* Print: only the sheet, on one Letter page. */
+@page {
+  size: Letter;
+  margin: 0;
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #f4f1ea !important;
+  }
+  /* Drop the page chrome's spacing so the sheet is the only thing on the page. */
+  .sorter-page {
+    min-height: 0 !important;
+  }
+  .sorter-board {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  /* Prompts such as "Add an owner" are for the screen. Only real answers print. */
+  .sheet [contenteditable]:not(.keep):empty::before {
+    content: '';
+  }
+  .sheet-frame {
+    padding: 0.4in !important;
+    margin: 0 !important;
+    max-width: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sheet {
+    gap: 10px;
+    font-size: 11.5px;
+  }
+  .sheet .head {
+    padding-bottom: 8px;
+    gap: 5px;
+  }
+  .sheet .head h1 {
+    font-size: 28px;
+  }
+  .sheet .head .sub {
+    font-size: 12.5px;
+  }
+  .sheet .fig {
+    padding: 4px 8px;
+  }
+  .sheet .q {
+    gap: 14px;
+  }
+  .sheet .q-say {
+    gap: 6px;
+  }
+  .sheet .q-say h2 {
+    font-size: 18px;
+  }
+  .sheet .items {
+    gap: 3px;
+  }
+  .sheet .items li {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+  .sheet .pin {
+    width: 18px;
+    height: 18px;
+    font-size: 10.5px;
+  }
+  .sheet .tiers {
+    gap: 4px;
+  }
+  .sheet .tier {
+    padding: 5px 9px;
+  }
+  .sheet .items,
+  .sheet .rule,
+  .sheet .tier,
+  .sheet table {
+    font-size: 11px;
+  }
+  .sheet .tier .who {
+    font-size: 12px;
+  }
+  .sheet .tier .eg {
+    font-size: 10px;
+  }
+  .sheet td,
+  .sheet th {
+    padding: 4px 9px;
+  }
+  .sheet .result h2 {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+  .sheet th,
+  .sheet .tag {
+    font-size: 8.5px;
+  }
+  .sheet .foot {
+    font-size: 10.5px;
+  }
+  .sheet .credit {
+    font-size: 8.5px;
+  }
+}
